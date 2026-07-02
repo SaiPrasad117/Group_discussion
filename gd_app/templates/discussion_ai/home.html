@@ -1,0 +1,233 @@
+<!-- FILE: gd_app/templates/discussion_ai/home.html -->
+
+{% extends 'discussion_ai/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- CHANGED:
+     New simple premium home page.
+
+     WHY:
+     User requested:
+     - remove long heading text
+     - show only "Debate Room"
+     - show "User vs AI"
+     - recent + leaderboard side by side
+-->
+
+<section class="home-page">
+
+
+    <!-- ========================================= -->
+    <!-- TOP TITLE SECTION -->
+    <!-- ========================================= -->
+
+    <div class="home-title">
+
+        <!-- Main title -->
+        <h1>
+            Debate Room
+        </h1>
+
+        <!-- Subtitle -->
+        <p>
+            User vs AI
+        </p>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- START FORM CARD -->
+    <!-- ========================================= -->
+
+    <div class="home-form-card">
+
+        <!-- CHANGED:
+             This form sends POST request to Django.
+
+             FLOW:
+             Submit ->
+             views.py home_view ->
+             create discussion ->
+             redirect room page
+        -->
+        <form method="POST" class="start-form">
+
+            {% csrf_token %}
+
+            <!-- User Name -->
+            <label>Your Name</label>
+
+            <input type="text" name="user_name" placeholder="Enter your name" required>
+
+
+            <!-- Topic -->
+            <label>GD Topic</label>
+
+            <input type="text" name="topic" placeholder="Example: AI replacing jobs" required>
+
+
+            <!-- Support / Oppose -->
+            <label>Select Your Side</label>
+
+            <select name="user_side">
+
+                <option value="support">
+                    Support
+                </option>
+
+                <option value="oppose">
+                    Oppose
+                </option>
+
+            </select>
+
+
+            <!-- Start button -->
+            <button type="submit">
+                Start Debate
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- BOTTOM 2 COLUMN SECTION -->
+    <!-- ========================================= -->
+
+    <div class="home-bottom-grid">
+
+
+        <!-- ===================================== -->
+        <!-- LEFT = RECENT DISCUSSIONS -->
+        <!-- ===================================== -->
+
+        <aside class="side-card">
+
+            <div class="card-title-row">
+
+                <h2>
+                    Recent Discussions
+                </h2>
+
+                <span class="badge">
+                    Latest 10
+                </span>
+
+            </div>
+
+
+            <!-- Django loop -->
+            {% for discussion in recent_discussions %}
+
+            <div class="small-item">
+
+                <div>
+
+                    <strong>
+                        {{ discussion.user_name }}
+                    </strong>
+
+                    <p>
+                        {{ discussion.topic }}
+                    </p>
+
+                </div>
+
+                <span>
+                    {{ discussion.created_at }}
+                </span>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+                No recent discussions yet.
+            </p>
+
+            {% endfor %}
+
+        </aside>
+
+
+
+        <!-- ===================================== -->
+        <!-- RIGHT = LEADERBOARD -->
+        <!-- ===================================== -->
+
+        <aside class="side-card">
+
+            <div class="card-title-row">
+
+                <h2>
+                    Leaderboard
+                </h2>
+
+                <span class="badge gold-badge">
+                    Top 10
+                </span>
+
+            </div>
+
+
+            {% for discussion in leaderboard %}
+
+            <div class="small-item leaderboard-item">
+
+                <div>
+
+                    <strong>
+
+                        <!-- CHANGED:
+                                 Show medals for top ranks -->
+
+                        {% if forloop.counter == 1 %}
+                        🥇
+                        {% elif forloop.counter == 2 %}
+                        🥈
+                        {% elif forloop.counter == 3 %}
+                        🥉
+                        {% else %}
+                        #{{ forloop.counter }}
+                        {% endif %}
+
+                        {{ discussion.user_name }}
+
+                    </strong>
+
+                    <p>
+                        {{ discussion.final_score }}/100
+                    </p>
+
+                </div>
+
+
+                <!-- Result page -->
+                <a href="{% url 'result' discussion.id %}">
+                    View
+                </a>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+                No leaderboard data yet.
+            </p>
+
+            {% endfor %}
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

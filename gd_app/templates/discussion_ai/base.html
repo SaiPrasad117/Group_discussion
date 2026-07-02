@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+     <title>Human GD Room</title>
+
+     <!-- CHANGED:
+         Main CSS file -->
+     <link rel="stylesheet" href="{% static 'discussion_ai/style.css' %}">
+</head>
+
+<body>
+
+     <!-- CHANGED:
+         Navigation bar -->
+
+     <header class="navbar">
+
+          <div class="logo">
+               GD ROOM
+          </div>
+
+          <nav class="nav-links">
+
+               <!-- CHANGED:
+                 Stop voice before navigation -->
+
+               <a href="{% url 'home' %}" onclick="window.speechSynthesis.cancel();">
+                    Home
+               </a>
+
+               <a href="{% url 'history' %}" onclick="window.speechSynthesis.cancel();">
+                    History
+               </a>
+
+          </nav>
+
+     </header>
+
+
+     <!-- CHANGED:
+         All page content loads here -->
+
+     <main class="page-container">
+
+          {% block content %}
+          {% endblock %}
+
+     </main>
+
+</body>
+
+</html>

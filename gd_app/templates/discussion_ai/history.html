@@ -1,0 +1,39 @@
+{% extends 'discussion_ai/base.html' %}
+
+{% block content %}
+
+<!-- CHANGED:
+     History page shows all discussions. -->
+
+<h1>Discussion History</h1>
+
+<div class="history-list">
+
+    {% for discussion in discussions %}
+
+    <div class="history-card">
+        <h2>{{ discussion.topic }}</h2>
+
+        <p><strong>User:</strong> {{ discussion.user_name }}</p>
+        <p><strong>User Side:</strong> {{ discussion.user_side }}</p>
+        <p><strong>Final Score:</strong> {{ discussion.final_score }}/100</p>
+        <p><strong>Created:</strong> {{ discussion.created_at }}</p>
+
+        {% if discussion.is_completed %}
+        <a href="{% url 'result' discussion.id %}">View Result</a>
+        {% else %}
+        <!-- CHANGED:
+                     Continue opens separate GD room page. -->
+        <a href="{% url 'room' discussion.id %}">Continue</a>
+        {% endif %}
+    </div>
+
+    {% empty %}
+
+    <p>No history found.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

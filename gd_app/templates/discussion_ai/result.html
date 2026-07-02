@@ -1,0 +1,209 @@
+{% extends 'discussion_ai/base.html' %}
+
+{% block content %}
+
+<!-- CHANGED:
+     Result page now shows Real Group Discussion result. -->
+
+<!-- WHY:
+     Old result page showed Candidate 1 Side and Candidate 2 Side.
+     Now there is no Candidate 1 / Candidate 2 flow.
+     Now flow is:
+     Moderator, User, Participant 1, Participant 2, Participant 3, Participant 4, Participant 5. -->
+
+<section class="result-card">
+
+    <!-- CHANGED:
+         Main result heading. -->
+    <h1>Final GD Result</h1>
+
+    <!-- CHANGED:
+         Show only human user name. -->
+    <p>
+        <strong>User:</strong> {{ discussion.user_name }}
+    </p>
+
+    <!-- CHANGED:
+         Show group discussion topic. -->
+    <p>
+        <strong>Topic:</strong> {{ discussion.topic }}
+    </p>
+
+    <!-- CHANGED:
+         Show discussion type instead of user side / candidate side. -->
+    <p>
+        <strong>Discussion Type:</strong> Real Group Discussion
+    </p>
+
+    <!-- CHANGED:
+         Show all real GD participants at top of result. -->
+    <p>
+        <strong>Participants:</strong>
+        Moderator, User, Participant 1, Participant 2, Participant 3,
+        Participant 4, Participant 5
+    </p>
+
+    <!-- CHANGED:
+         Show participant role explanation. -->
+    <p>
+        <strong>Participant Roles:</strong>
+        Participant 1 adds main point,
+        Participant 2 adds practical angle,
+        Participant 3 gives opposing point,
+        Participant 4 adds practical example,
+        Participant 5 gives balanced view.
+    </p>
+
+    <!-- CHANGED:
+         Final score is only for human user. -->
+    <h2>Final Score: {{ discussion.final_score }}/100</h2>
+
+    <!-- CHANGED:
+         Scorecard heading. -->
+    <h2>Scorecard Breakdown</h2>
+
+    <!-- CHANGED:
+         Scorecard grid shows only user performance. -->
+    <div class="score-grid">
+
+        <!-- CHANGED:
+             User relevance score. -->
+        <div>
+            Relevance: {{ discussion.scorecard.relevance }}/100
+        </div>
+
+        <!-- CHANGED:
+             User clarity score. -->
+        <div>
+            Clarity: {{ discussion.scorecard.clarity }}/100
+        </div>
+
+        <!-- CHANGED:
+             User argument strength score. -->
+        <div>
+            Argument Strength: {{ discussion.scorecard.argument_strength }}/100
+        </div>
+
+        <!-- CHANGED:
+             User logic score. -->
+        <div>
+            Logic: {{ discussion.scorecard.logic }}/100
+        </div>
+
+        <!-- CHANGED:
+             User example usage score. -->
+        <div>
+            Examples: {{ discussion.scorecard.examples }}/100
+        </div>
+
+        <!-- CHANGED:
+             User communication score. -->
+        <div>
+            Communication: {{ discussion.scorecard.communication }}/100
+        </div>
+
+        <!-- CHANGED:
+             User counter response score. -->
+        <div>
+            Counter Response: {{ discussion.scorecard.counter_response }}/100
+        </div>
+
+        <!-- CHANGED:
+             User overall participation score. -->
+        <div>
+            Overall Participation: {{ discussion.scorecard.overall_participation }}/100
+        </div>
+
+    </div>
+
+    <!-- CHANGED:
+         Reason for user score. -->
+    <h2>Reason</h2>
+
+    <!-- CHANGED:
+         Show score reason saved from views.py. -->
+    <p>
+        {{ discussion.score_reason }}
+    </p>
+
+    <!-- CHANGED:
+         User strengths heading. -->
+    <h2>Strengths</h2>
+
+    <!-- CHANGED:
+         Show user strengths. -->
+    <p>
+        {{ discussion.strengths }}
+    </p>
+
+    <!-- CHANGED:
+         User improvement heading. -->
+    <h2>Improvements</h2>
+
+    <!-- CHANGED:
+         Show user improvement areas. -->
+    <p>
+        {{ discussion.improvements }}
+    </p>
+
+    <!-- CHANGED:
+         Final summary heading. -->
+    <h2>Final GD Summary</h2>
+
+    <!-- CHANGED:
+         Show final GD summary. -->
+    <p>
+        {{ discussion.summary }}
+    </p>
+
+    <!-- CHANGED:
+         Discussion history heading. -->
+    <h2>Discussion History</h2>
+
+    <!-- CHANGED:
+         Chat box shows Moderator, User, and Participant messages. -->
+    <div class="chat-box">
+
+        <!-- CHANGED:
+             Loop through saved chat history from database. -->
+        {% for msg in discussion.chat_history %}
+
+        <!-- CHANGED:
+             Message color class is generated from speaker name.
+             Example:
+             Moderator -> message-moderator
+             User -> message-user
+             Participant 1 -> message-participant-1 -->
+        <div class="chat-message message-{{ msg.speaker|lower|slugify }}">
+
+            <!-- CHANGED:
+                 Show speaker name. -->
+            <strong>
+                {{ msg.speaker }}:
+            </strong>
+
+            <!-- CHANGED:
+                 Show message text with line breaks.
+                 WHY:
+                 Participant responses are multi-line explanations. -->
+            <span>
+                {{ msg.message|linebreaksbr }}
+            </span>
+
+        </div>
+
+        {% empty %}
+
+        <!-- CHANGED:
+             Show this if no discussion messages are saved. -->
+        <p>
+            No discussion history found.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

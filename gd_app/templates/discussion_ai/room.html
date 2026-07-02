@@ -1,0 +1,227 @@
+{% extends 'discussion_ai/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- CHANGED: This page shows the real Group Discussion room only. -->
+<!-- WHY: After form submit, user should enter GD room directly. -->
+
+<section class="gd-room-only">
+
+    <!-- CHANGED: Main wrapper for GD room content. -->
+    <div class="gd-room-shell">
+
+        <!-- CHANGED: gdApp stores backend data for JavaScript. -->
+        <!-- WHY: gd_avatar.js needs discussion id, result URL, user name, side, and topic. -->
+        <div id="gdApp" data-discussion-id="{{ active_discussion.id }}"
+            data-result-url="{% url 'result' active_discussion.id %}" data-user-name="{{ active_discussion.user_name }}"
+            data-user-side="{{ active_discussion.user_side }}" data-user-speaker="User"
+            data-topic="{{ active_discussion.topic }}">
+
+            <!-- CHANGED: Room header shows topic information. -->
+            <div class="room-header">
+
+                <!-- CHANGED: Main room title. -->
+                <h1>Real Group Discussion Room</h1>
+
+                <!-- CHANGED: Shows selected GD topic. -->
+                <h2>Topic: {{ active_discussion.topic }}</h2>
+
+                <!-- CHANGED: Shows GD flow clearly. -->
+                <p class="side-info">
+                    Moderator opens once |
+                    User speaks |
+                    Participant 1 adds point |
+                    Participant 2 adds practical angle |
+                    Participant 3 gives oppose point |
+                    Participant 4 adds practical angle |
+                    Participant 5 gives balanced view
+                </p>
+
+            </div>
+
+            <!-- CHANGED: Room body uses two columns. -->
+            <!-- WHY: Left side shows participants, right side shows live chat. -->
+            <div class="room-layout">
+
+                <!-- CHANGED: Left side participants panel. -->
+                <aside class="participants-panel">
+
+                    <!-- CHANGED: Participants heading. -->
+                    <h2>Participants</h2>
+
+                    <!-- CHANGED: All real GD participants are shown here. -->
+                    <div class="avatar-stage room-avatar-stage">
+
+                        <!-- CHANGED: Moderator avatar. -->
+                        <div class="avatar-card" id="avatar-Moderator">
+
+                            <!-- CHANGED: Moderator icon. -->
+                            <div class="avatar-3d-placeholder">🧑‍⚖️</div>
+
+                            <!-- CHANGED: Moderator details. -->
+                            <div>
+                                <h3>Moderator</h3>
+                                <p>Controls discussion flow</p>
+                            </div>
+
+                        </div>
+
+                        <!-- CHANGED: Human user avatar. -->
+                        <div class="avatar-card" id="avatar-User">
+
+                            <!-- CHANGED: User icon. -->
+                            <div class="avatar-3d-placeholder">🙋</div>
+
+                            <!-- CHANGED: User details. -->
+                            <div>
+                                <h3>User</h3>
+                                <p>{{ active_discussion.user_name }} - Human speaker</p>
+                            </div>
+
+                        </div>
+
+                        <!-- CHANGED: Participant 1 AI agent avatar. -->
+                        <div class="avatar-card" id="avatar-Participant 1">
+
+                            <!-- CHANGED: Participant 1 icon. -->
+                            <div class="avatar-3d-placeholder">🧑‍💼</div>
+
+                            <!-- CHANGED: Participant 1 role. -->
+                            <div>
+                                <h3>Participant 1</h3>
+                                <p>AI Agent - Adds main point</p>
+                            </div>
+
+                        </div>
+
+                        <!-- CHANGED: Participant 2 AI agent avatar. -->
+                        <div class="avatar-card" id="avatar-Participant 2">
+
+                            <!-- CHANGED: Participant 2 icon. -->
+                            <div class="avatar-3d-placeholder">👩‍💼</div>
+
+                            <!-- CHANGED: Participant 2 role. -->
+                            <div>
+                                <h3>Participant 2</h3>
+                                <p>AI Agent - Practical angle</p>
+                            </div>
+
+                        </div>
+
+                        <!-- CHANGED: Participant 3 AI agent avatar. -->
+                        <div class="avatar-card" id="avatar-Participant 3">
+
+                            <!-- CHANGED: Participant 3 icon. -->
+                            <div class="avatar-3d-placeholder">🧑‍💻</div>
+
+                            <!-- CHANGED: Participant 3 role. -->
+                            <div>
+                                <h3>Participant 3</h3>
+                                <p>AI Agent - Opposing point</p>
+                            </div>
+
+                        </div>
+
+                        <!-- CHANGED: Participant 4 AI agent avatar. -->
+                        <div class="avatar-card" id="avatar-Participant 4">
+
+                            <!-- CHANGED: Participant 4 icon. -->
+                            <div class="avatar-3d-placeholder">👨‍🏫</div>
+
+                            <!-- CHANGED: Participant 4 role. -->
+                            <div>
+                                <h3>Participant 4</h3>
+                                <p>AI Agent - Practical example</p>
+                            </div>
+
+                        </div>
+
+                        <!-- CHANGED: Participant 5 AI agent avatar. -->
+                        <div class="avatar-card" id="avatar-Participant 5">
+
+                            <!-- CHANGED: Participant 5 icon. -->
+                            <div class="avatar-3d-placeholder">🧑‍🔬</div>
+
+                            <!-- CHANGED: Participant 5 role. -->
+                            <div>
+                                <h3>Participant 5</h3>
+                                <p>AI Agent - Balanced view</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+                <!-- CHANGED: Right side live chat panel. -->
+                <section class="live-chat-panel">
+
+                    <!-- CHANGED: Live chat heading. -->
+                    <h2>Live Chat</h2>
+
+                    <!-- CHANGED: Chat box stores all messages. -->
+                    <div id="chatBox" class="chat-box room-chat-box">
+
+                        <!-- CHANGED: Loop through saved chat history. -->
+                        {% for msg in active_discussion.chat_history %}
+
+                        <!-- CHANGED: Each saved message appears inside chat box. -->
+                        <div class="chat-message message-{{ msg.speaker|lower|slugify }}">
+
+                            <!-- CHANGED: Speaker name. -->
+                            <strong>{{ msg.speaker }}:</strong>
+
+                            <!-- CHANGED: Speaker message. -->
+                            <span>{{ msg.message }}</span>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- CHANGED: Floating input stays at bottom. -->
+            <!-- WHY: User can type/speak without scrolling. -->
+            <div class="input-area floating-input-area">
+
+                <!-- CHANGED: User input textarea. -->
+                <textarea id="userInput" placeholder="Type or speak your GD argument here..."></textarea>
+
+                <!-- CHANGED: Button row for GD controls. -->
+                <div class="button-row">
+
+                    <!-- CHANGED: Sends user message. -->
+                    <button id="sendBtn">Send</button>
+
+                    <!-- CHANGED: Starts microphone. -->
+                    <button id="voiceBtn">🎤 Speak</button>
+
+                    <!-- CHANGED: Mutes AI voice. -->
+                    <button id="muteBtn">🔊 Mute</button>
+
+                    <!-- CHANGED: Stops voice and microphone. -->
+                    <button id="stopBtn">⛔ Stop Voice</button>
+
+                    <!-- CHANGED: Ends GD and redirects to result page. -->
+                    <button id="endBtn">End GD</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHANGED: Loads JavaScript for voice, chat, AJAX, and avatar animation. -->
+<script src="{% static 'discussion_ai/gd_avatar.js' %}"></script>
+
+{% endblock %}

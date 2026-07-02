@@ -1,0 +1,868 @@
+/* FILE: gd_app/static/discussion_ai/style.css */
+
+/* =====================================================
+   GLOBAL SITE THEME
+===================================================== */
+
+/* This removes browser default spacing from all elements. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* This keeps full page height available. */
+html,
+body {
+    min-height: 100%;
+}
+
+/* This styles the full website body. */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at top left, rgba(0, 140, 255, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(0, 255, 180, 0.10), transparent 24%),
+        linear-gradient(180deg, #020617 0%, #04111f 45%, #020617 100%);
+    background-attachment: fixed;
+}
+
+/* This stores reusable colors. */
+:root {
+    --text: #eef4ff;
+    --muted: #99acd0;
+    --blue: #79d1ff;
+    --green: #59ffa1;
+    --gold: #ffd95e;
+    --line: rgba(120, 170, 255, 0.16);
+}
+
+/* This controls page width and spacing. */
+.page-container {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding: 28px;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+/* This styles the top navbar. */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(3, 10, 22, 0.72);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* This styles the logo text. */
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--blue);
+}
+
+/* This keeps nav links in row. */
+.nav-links {
+    display: flex;
+    gap: 18px;
+}
+
+/* This styles navbar links. */
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* This changes link color on hover. */
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* =====================================================
+   HOME PAGE
+===================================================== */
+
+/* This styles home page wrapper. */
+.home-page {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    display: grid;
+    gap: 28px;
+}
+
+/* This centers home title. */
+.home-title {
+    text-align: center;
+}
+
+/* This styles main home title. */
+.home-title h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.05;
+}
+
+/* This styles home subtitle. */
+.home-title p {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* This styles start form card. */
+.home-form-card {
+    width: min(640px, 100%);
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(10, 21, 45, 0.96), rgba(5, 11, 24, 0.94));
+    border: 1px solid rgba(121, 209, 255, 0.18);
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.45),
+        0 0 40px rgba(76, 189, 255, 0.10);
+}
+
+/* This creates vertical form spacing. */
+.start-form {
+    display: grid;
+    gap: 14px;
+}
+
+/* This styles form labels. */
+.start-form label,
+.home-form-card label {
+    display: block;
+    color: #dce8ff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* This styles form inputs, selects, and textarea. */
+.start-form input,
+.start-form select,
+.home-form-card input,
+.home-form-card select,
+textarea {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(135, 175, 255, 0.14);
+    background: rgba(3, 10, 22, 0.92);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+/* This styles focus effect. */
+.start-form input:focus,
+.start-form select:focus,
+.home-form-card input:focus,
+.home-form-card select:focus,
+textarea:focus {
+    border-color: rgba(121, 209, 255, 0.55);
+    box-shadow: 0 0 0 4px rgba(121, 209, 255, 0.08);
+}
+
+/* This styles global buttons and links. */
+button,
+.small-item a,
+.history-card a {
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 900;
+    color: #04111f;
+    background: linear-gradient(90deg, #74d1ff, #8adeff);
+    box-shadow: 0 10px 28px rgba(100, 201, 255, 0.22);
+    transition: 0.25s ease;
+    text-decoration: none;
+}
+
+/* This gives button spacing. */
+button {
+    padding: 15px;
+    font-size: 16px;
+}
+
+/* This gives hover animation. */
+button:hover,
+.small-item a:hover,
+.history-card a:hover {
+    transform: translateY(-2px);
+}
+
+/* This styles disabled buttons. */
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* This creates recent and leaderboard columns. */
+.home-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+}
+
+/* This styles home side cards. */
+.side-card {
+    padding: 28px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(10, 21, 45, 0.96), rgba(5, 11, 24, 0.94));
+    border: 1px solid var(--line);
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(76, 189, 255, 0.08);
+}
+
+/* This aligns card title and badge. */
+.card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+/* This styles side card heading. */
+.card-title-row h2 {
+    color: #ffffff;
+    font-size: 26px;
+}
+
+/* This styles small badge. */
+.badge {
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--blue);
+    background: rgba(121, 209, 255, 0.10);
+    border: 1px solid rgba(121, 209, 255, 0.22);
+}
+
+/* This styles leaderboard badge. */
+.gold-badge {
+    color: var(--gold);
+    border-color: rgba(255, 217, 94, 0.28);
+    background: rgba(255, 217, 94, 0.08);
+}
+
+/* This styles recent discussion item. */
+.small-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: rgba(4, 11, 24, 0.72);
+    border: 1px solid rgba(135, 175, 255, 0.08);
+    transition: 0.25s ease;
+}
+
+/* This gives hover effect to small item. */
+.small-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(121, 209, 255, 0.25);
+    background: rgba(8, 18, 38, 0.92);
+}
+
+/* This styles small item strong text. */
+.small-item strong {
+    color: #ffffff;
+}
+
+/* This styles small item normal text. */
+.small-item p,
+.small-item span {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* This styles leaderboard view link. */
+.leaderboard-item a {
+    padding: 10px 14px;
+}
+
+/* =====================================================
+   GD ROOM PAGE
+===================================================== */
+
+/* This adds space below for floating input. */
+.gd-room-only {
+    width: 100%;
+    padding-bottom: 190px;
+}
+
+/* This controls room width. */
+.gd-room-shell {
+    width: min(1180px, 96%);
+    margin: 0 auto;
+}
+
+/* This styles room header card. */
+.room-header {
+    margin-bottom: 20px;
+    background: linear-gradient(180deg, rgba(10, 21, 45, 0.96), rgba(5, 11, 24, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(76, 189, 255, 0.08);
+}
+
+/* This styles room title spacing. */
+.room-header h1 {
+    margin-bottom: 10px;
+}
+
+/* This styles topic heading. */
+.room-header h2 {
+    margin-bottom: 14px;
+    color: var(--blue);
+}
+
+/* This styles GD flow info box. */
+.side-info {
+    background: rgba(121, 209, 255, 0.08);
+    border: 1px solid rgba(121, 209, 255, 0.18);
+    color: var(--blue);
+    padding: 14px 16px;
+    border-radius: 14px;
+    line-height: 1.7;
+}
+
+/* This creates participants and chat two-column layout. */
+.room-layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* This styles participants and live chat panels. */
+.participants-panel,
+.live-chat-panel {
+    background: linear-gradient(180deg, rgba(10, 21, 45, 0.96), rgba(5, 11, 24, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(76, 189, 255, 0.08);
+}
+
+/* This keeps participants panel sticky. */
+.participants-panel {
+    position: sticky;
+    top: 16px;
+}
+
+/* This styles panel headings. */
+.participants-panel h2,
+.live-chat-panel h2 {
+    margin-bottom: 16px;
+}
+
+/* This keeps avatar cards vertical. */
+.room-avatar-stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+/* This styles avatar card. */
+.avatar-card {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 14px;
+    border-radius: 22px;
+    background: rgba(4, 11, 24, 0.72);
+    border: 1px solid rgba(135, 175, 255, 0.12);
+    transition: 0.3s ease;
+}
+
+/* This styles avatar emoji/icon. */
+.avatar-3d-placeholder {
+    font-size: 42px;
+}
+
+/* This removes avatar heading margin. */
+.avatar-card h3 {
+    margin: 0;
+}
+
+/* This styles avatar role text. */
+.avatar-card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* This is base speaking style. */
+.avatar-card.speaking {
+    transform: scale(1.04);
+}
+
+/* =====================================================
+   CHAT BOX
+===================================================== */
+
+/* This styles chat box. */
+.chat-box {
+    background: rgba(4, 11, 24, 0.72);
+    border: 1px solid rgba(135, 175, 255, 0.08);
+    border-radius: 18px;
+    padding: 18px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+/* This gives bigger chat height in room. */
+.room-chat-box {
+    max-height: calc(100vh - 280px);
+    min-height: 420px;
+    overflow-y: auto;
+}
+
+/* This styles common chat message. */
+.chat-message {
+    background: rgba(8, 18, 38, 0.9);
+    border: 1px solid rgba(135, 175, 255, 0.08);
+    border-left: 5px solid var(--blue);
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    line-height: 1.7;
+    animation: chatFadeIn 0.25s ease;
+}
+
+/* This styles speaker name. */
+.chat-message strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--blue);
+}
+
+/* =====================================================
+   CHAT COLORS
+===================================================== */
+
+/* Moderator chat color. */
+.chat-message.message-moderator {
+    border-left-color: #3b82f6 !important;
+    background: rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Moderator speaker color. */
+.chat-message.message-moderator strong {
+    color: #3b82f6 !important;
+}
+
+/* User chat color. */
+.chat-message.message-user {
+    margin-left: auto;
+    text-align: right;
+    border-left: none !important;
+    border-right: 5px solid #38bdf8 !important;
+    background: rgba(56, 189, 248, 0.15) !important;
+}
+
+/* User speaker color. */
+.chat-message.message-user strong {
+    color: #38bdf8 !important;
+}
+
+/* Participant 1 chat color. */
+.chat-message.message-participant-1 {
+    border-left-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.12) !important;
+}
+
+/* Participant 1 speaker color. */
+.chat-message.message-participant-1 strong {
+    color: #ef4444 !important;
+}
+
+/* Participant 2 chat color. */
+.chat-message.message-participant-2 {
+    border-left-color: #22c55e !important;
+    background: rgba(34, 197, 94, 0.12) !important;
+}
+
+/* Participant 2 speaker color. */
+.chat-message.message-participant-2 strong {
+    color: #22c55e !important;
+}
+
+/* Participant 3 chat color. */
+.chat-message.message-participant-3 {
+    border-left-color: #f97316 !important;
+    background: rgba(249, 115, 22, 0.12) !important;
+}
+
+/* Participant 3 speaker color. */
+.chat-message.message-participant-3 strong {
+    color: #f97316 !important;
+}
+
+/* Participant 4 chat color. */
+.chat-message.message-participant-4 {
+    border-left-color: #a855f7 !important;
+    background: rgba(168, 85, 247, 0.12) !important;
+}
+
+/* Participant 4 speaker color. */
+.chat-message.message-participant-4 strong {
+    color: #a855f7 !important;
+}
+
+/* Participant 5 chat color. */
+.chat-message.message-participant-5 {
+    border-left-color: #eab308 !important;
+    background: rgba(234, 179, 8, 0.12) !important;
+}
+
+/* Participant 5 speaker color. */
+.chat-message.message-participant-5 strong {
+    color: #eab308 !important;
+}
+
+/* =====================================================
+   SPEAKING AVATAR COLORS
+===================================================== */
+
+/* Moderator speaking glow. */
+#avatar-Moderator.speaking {
+    border-color: #3b82f6 !important;
+    background: rgba(59, 130, 246, 0.18) !important;
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.70) !important;
+}
+
+/* User speaking glow. */
+#avatar-User.speaking {
+    border-color: #38bdf8 !important;
+    background: rgba(56, 189, 248, 0.18) !important;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.70) !important;
+}
+
+/* Participant 1 speaking glow. */
+#avatar-Participant\ 1.speaking {
+    border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.18) !important;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.70) !important;
+}
+
+/* Participant 2 speaking glow. */
+#avatar-Participant\ 2.speaking {
+    border-color: #22c55e !important;
+    background: rgba(34, 197, 94, 0.18) !important;
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.70) !important;
+}
+
+/* Participant 3 speaking glow. */
+#avatar-Participant\ 3.speaking {
+    border-color: #f97316 !important;
+    background: rgba(249, 115, 22, 0.18) !important;
+    box-shadow: 0 0 30px rgba(249, 115, 22, 0.70) !important;
+}
+
+/* Participant 4 speaking glow. */
+#avatar-Participant\ 4.speaking {
+    border-color: #a855f7 !important;
+    background: rgba(168, 85, 247, 0.18) !important;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.70) !important;
+}
+
+/* Participant 5 speaking glow. */
+#avatar-Participant\ 5.speaking {
+    border-color: #eab308 !important;
+    background: rgba(234, 179, 8, 0.18) !important;
+    box-shadow: 0 0 30px rgba(234, 179, 8, 0.70) !important;
+}
+
+/* Speaking label common style. */
+.avatar-card.speaking::after {
+    content: "Speaking...";
+    font-size: 12px;
+    font-weight: 900;
+    margin-top: 4px;
+}
+
+/* Moderator speaking label color. */
+#avatar-Moderator.speaking::after {
+    color: #3b82f6 !important;
+}
+
+/* User speaking label color. */
+#avatar-User.speaking::after {
+    color: #38bdf8 !important;
+}
+
+/* Participant 1 speaking label color. */
+#avatar-Participant\ 1.speaking::after {
+    color: #ef4444 !important;
+}
+
+/* Participant 2 speaking label color. */
+#avatar-Participant\ 2.speaking::after {
+    color: #22c55e !important;
+}
+
+/* Participant 3 speaking label color. */
+#avatar-Participant\ 3.speaking::after {
+    color: #f97316 !important;
+}
+
+/* Participant 4 speaking label color. */
+#avatar-Participant\ 4.speaking::after {
+    color: #a855f7 !important;
+}
+
+/* Participant 5 speaking label color. */
+#avatar-Participant\ 5.speaking::after {
+    color: #eab308 !important;
+}
+
+/* =====================================================
+   FLOATING INPUT AREA
+===================================================== */
+
+/* This styles floating input area. */
+.floating-input-area {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: min(900px, 94%);
+    z-index: 200;
+    padding: 14px;
+    border-radius: 22px;
+    background: rgba(4, 10, 22, 0.96);
+    border: 1px solid rgba(121, 209, 255, 0.25);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(76, 189, 255, 0.12);
+    backdrop-filter: blur(16px);
+}
+
+/* This styles textarea inside floating input. */
+.floating-input-area textarea {
+    min-height: 64px;
+    max-height: 120px;
+    resize: vertical;
+}
+
+/* This styles button row. */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* This gives equal button widths. */
+.button-row button {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* Send button color. */
+#sendBtn {
+    background: linear-gradient(90deg, #22c55e, #86efac) !important;
+    color: #04111f !important;
+    border: none !important;
+    box-shadow: 0 10px 28px rgba(34, 197, 94, 0.28) !important;
+}
+
+/* Speak button color. */
+#voiceBtn {
+    background: linear-gradient(90deg, #38bdf8, #7dd3fc) !important;
+    color: #04111f !important;
+    border: none !important;
+    box-shadow: 0 10px 28px rgba(56, 189, 248, 0.28) !important;
+}
+
+/* Mute button color. */
+#muteBtn {
+    background: linear-gradient(90deg, #a855f7, #c084fc) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.28) !important;
+}
+
+/* Stop Voice button color. */
+#stopBtn {
+    background: linear-gradient(90deg, #f97316, #fdba74) !important;
+    color: #04111f !important;
+    border: none !important;
+    box-shadow: 0 10px 28px rgba(249, 115, 22, 0.28) !important;
+}
+
+/* End GD button color. */
+#endBtn {
+    background: linear-gradient(90deg, #ef4444, #fca5a5) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 10px 28px rgba(239, 68, 68, 0.28) !important;
+}
+
+/* Button hover effect. */
+#sendBtn:hover,
+#voiceBtn:hover,
+#muteBtn:hover,
+#stopBtn:hover,
+#endBtn:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.08);
+}
+
+/* =====================================================
+   HISTORY + RESULT PAGES
+===================================================== */
+
+/* This styles history list. */
+.history-list {
+    display: grid;
+    gap: 18px;
+}
+
+/* This styles history and result cards. */
+.history-card,
+.result-card {
+    width: min(980px, 100%);
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(10, 21, 45, 0.96), rgba(5, 11, 24, 0.94));
+    border: 1px solid var(--line);
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(76, 189, 255, 0.08);
+}
+
+/* This styles card paragraphs. */
+.history-card p,
+.result-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* This creates score grid. */
+.score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 18px 0 26px;
+}
+
+/* This styles score boxes. */
+.score-grid div {
+    background: rgba(4, 11, 24, 0.72);
+    border: 1px solid rgba(135, 175, 255, 0.08);
+    color: var(--blue);
+    padding: 16px;
+    border-radius: 16px;
+    font-weight: 800;
+}
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+/* This fades chat messages in. */
+@keyframes chatFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+/* This handles mobile and smaller screens. */
+@media (max-width: 900px) {
+    body {
+        padding-bottom: 230px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .home-bottom-grid,
+    .room-layout,
+    .score-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-title h1 {
+        font-size: 46px;
+    }
+
+    .home-title p {
+        font-size: 18px;
+    }
+
+    .home-form-card {
+        padding: 24px;
+    }
+
+    .participants-panel {
+        position: sticky;
+        top: 8px;
+        z-index: 60;
+    }
+
+    .room-chat-box {
+        max-height: 420px;
+        min-height: 320px;
+    }
+
+    .floating-input-area {
+        bottom: 10px;
+        width: 96%;
+    }
+
+    .button-row button {
+        flex: 1 1 45%;
+    }
+
+    .small-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
